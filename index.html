@@ -1,1 +1,1730 @@
-CV
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>你，是孩子的前传 — 青春期父母的自我成长互动地图</title>
+<style>
+/* ========== 基础重置与字体 ========== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: 'Source Han Serif SC', 'Noto Serif SC', '霞鹜文楷', 'LXGW WenKai', 'STSong', 'Songti SC', serif;
+  background: #FFF8ED;
+  color: #4A3328;
+  line-height: 1.8;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.en {
+  display: block;
+  margin-top: 4px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 0.78em;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.45;
+  color: #8B7355;
+  letter-spacing: 0;
+}
+
+.section-title .en,
+.ending-section h2 .en {
+  font-size: 0.55em;
+  color: #A9845F;
+}
+
+.btn .en,
+.diagnose-btn .en,
+.map-chip .en {
+  display: block;
+  margin-top: 1px;
+  font-size: 0.72em;
+  line-height: 1.25;
+  color: inherit;
+  opacity: 0.82;
+}
+
+.modal-text .en,
+.diagnose-step .en,
+.diagnose-action .en,
+.magic-old .en,
+.magic-new .en,
+.task-text .en,
+.tree-explain .en,
+.flip-card-front .en,
+.flip-card-back .en {
+  font-size: 0.86em;
+}
+
+.footer-credit {
+  margin-top: 8px;
+}
+
+.footer-credit a {
+  color: var(--red-brown);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(158,63,47,0.35);
+}
+
+.footer-credit a:hover {
+  color: var(--orange);
+  border-bottom-color: var(--orange);
+}
+
+/* ========== CSS 变量 ========== */
+:root {
+  --cream: #FFF8ED;
+  --orange: #F6A64F;
+  --red-brown: #9E3F2F;
+  --green: #A9C97A;
+  --sky-blue: #BFE4F8;
+  --coffee: #4A3328;
+  --orange-light: #FDECD0;
+  --green-light: #E8F4D4;
+  --blue-light: #E0F2FE;
+  --red-light: #F8E0DA;
+  --shadow: 0 4px 20px rgba(74,51,40,0.08);
+  --shadow-hover: 0 8px 30px rgba(74,51,40,0.15);
+  --radius: 16px;
+  --radius-sm: 10px;
+}
+
+/* ========== 通用组件 ========== */
+.container { max-width: 480px; margin: 0 auto; padding: 0 20px; }
+@media(min-width:768px) { .container { max-width: 720px; } }
+@media(min-width:1024px) { .container { max-width: 900px; } }
+
+section { padding: 60px 0; position: relative; }
+.section-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 12px;
+  color: var(--coffee);
+}
+.section-subtitle {
+  text-align: center;
+  font-size: 0.95rem;
+  color: #8B7355;
+  margin-bottom: 40px;
+}
+
+/* 淡入动画 */
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 卡片基础样式 */
+.card {
+  background: white;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+
+/* 按钮样式 */
+.btn {
+  display: inline-block;
+  padding: 14px 36px;
+  border-radius: 50px;
+  border: none;
+  font-size: 1rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+.btn-primary {
+  background: var(--orange);
+  color: white;
+  box-shadow: 0 4px 15px rgba(246,166,79,0.4);
+}
+.btn-primary:hover {
+  background: #E89A3F;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(246,166,79,0.5);
+}
+.btn-secondary {
+  background: var(--green);
+  color: white;
+  box-shadow: 0 4px 15px rgba(169,201,122,0.4);
+}
+.btn-secondary:hover {
+  background: #97B86A;
+  transform: translateY(-2px);
+}
+
+/* ========== 1. Hero 首页 ========== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 20px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--cream) 0%, var(--orange-light) 50%, var(--cream) 100%);
+}
+
+/* 背景漂浮元素 */
+.hero-bg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0; left: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.leaf-float {
+  position: absolute;
+  font-size: 1.5rem;
+  opacity: 0.3;
+  animation: leafFloat 8s ease-in-out infinite;
+}
+.leaf-float:nth-child(1) { top: 10%; left: 5%; animation-delay: 0s; }
+.leaf-float:nth-child(2) { top: 20%; right: 8%; animation-delay: 2s; font-size: 1.2rem; }
+.leaf-float:nth-child(3) { top: 60%; left: 10%; animation-delay: 4s; }
+.leaf-float:nth-child(4) { top: 75%; right: 12%; animation-delay: 1s; font-size: 1.8rem; }
+.leaf-float:nth-child(5) { top: 40%; left: 80%; animation-delay: 3s; }
+.leaf-float:nth-child(6) { top: 85%; left: 40%; animation-delay: 5s; font-size: 1rem; }
+@keyframes leafFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-20px) rotate(10deg); }
+  50% { transform: translateY(-10px) rotate(-5deg); }
+  75% { transform: translateY(-25px) rotate(8deg); }
+}
+
+.hero-book-tree {
+  margin: 30px auto;
+  width: 280px;
+  height: 320px;
+  position: relative;
+}
+
+.hero h1 {
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--coffee);
+  margin-bottom: 8px;
+  letter-spacing: 2px;
+}
+@media(min-width:768px) { .hero h1 { font-size: 2.8rem; } }
+
+.hero .subtitle {
+  font-size: 1rem;
+  color: #8B7355;
+  margin-bottom: 20px;
+}
+
+.hero .quote {
+  font-size: 0.95rem;
+  color: var(--red-brown);
+  font-style: italic;
+  max-width: 360px;
+  margin: 0 auto 30px;
+  line-height: 2;
+  position: relative;
+  z-index: 1;
+}
+.hero .quote::before, .hero .quote::after {
+  content: '"';
+  font-size: 2rem;
+  color: var(--orange);
+  opacity: 0.5;
+}
+.hero .quote::before { margin-right: 4px; }
+.hero .quote::after { margin-left: 4px; }
+
+.hero .btn {
+  position: relative;
+  z-index: 1;
+  animation: gentlePulse 3s ease-in-out infinite;
+}
+@keyframes gentlePulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+/* 滚动提示 */
+.scroll-hint {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.8rem;
+  color: #B89A7A;
+  animation: scrollBounce 2s ease-in-out infinite;
+}
+@keyframes scrollBounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-8px); }
+}
+
+/* ========== 2. 青春期小剧场 ========== */
+.theater-section { background: white; }
+.theater-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.flip-card {
+  perspective: 1000px;
+  min-height: 132px;
+  height: auto;
+  cursor: pointer;
+}
+.flip-card-inner {
+  position: relative;
+  display: grid;
+  width: 100%;
+  min-height: 132px;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+.flip-card.flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+.flip-card-front, .flip-card-back {
+  grid-area: 1 / 1;
+  position: relative;
+  width: 100%;
+  min-height: 132px;
+  backface-visibility: hidden;
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 20px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  box-shadow: var(--shadow);
+}
+.flip-card-front {
+  background: linear-gradient(135deg, var(--orange-light), var(--blue-light));
+  color: var(--coffee);
+  text-align: center;
+  border: 2px solid rgba(246,166,79,0.3);
+}
+.flip-card-front .card-icon {
+  font-size: 2rem;
+  margin-bottom: 8px;
+  display: block;
+}
+.flip-card-front .en,
+.flip-card-back .en {
+  width: 100%;
+  max-width: 320px;
+  text-align: center;
+}
+.flip-card-back {
+  background: linear-gradient(135deg, var(--green-light), var(--cream));
+  color: var(--coffee);
+  font-size: 0.9rem;
+  font-weight: 400;
+  text-align: center;
+  line-height: 1.8;
+  transform: rotateY(180deg);
+  border: 2px solid rgba(169,201,122,0.3);
+}
+
+/* ========== 3. 成长树核心模型 ========== */
+.tree-section {
+  background: var(--cream);
+  padding-bottom: 80px;
+}
+.tree-container {
+  position: relative;
+  width: 320px;
+  height: 480px;
+  margin: 0 auto;
+}
+@media(min-width:768px) {
+  .tree-container { width: 400px; height: 520px; }
+}
+
+.tree-svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* 树的交互区域 */
+.tree-zone {
+  cursor: pointer;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  transform-origin: center;
+}
+.tree-zone:hover { opacity: 0.85; transform: scale(1.03); }
+
+.tree-explain {
+  display: none;
+  max-width: 400px;
+  margin: 30px auto 0;
+  padding: 28px;
+  border-radius: var(--radius);
+  animation: fadeUp 0.5s ease;
+}
+.tree-explain.active { display: block; }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.tree-explain.leaf-explain { background: var(--orange-light); border-left: 4px solid var(--orange); }
+.tree-explain.branch-explain { background: var(--green-light); border-left: 4px solid var(--green); }
+.tree-explain.trunk-explain { background: var(--blue-light); border-left: 4px solid var(--sky-blue); }
+.tree-explain.root-explain { background: var(--red-light); border-left: 4px solid var(--red-brown); }
+.tree-explain h3 {
+  font-size: 1.15rem;
+  margin-bottom: 10px;
+}
+.tree-explain p {
+  font-size: 0.95rem;
+  line-height: 1.9;
+  color: var(--coffee);
+}
+.tree-hint {
+  text-align: center;
+  font-size: 0.85rem;
+  color: #B89A7A;
+  margin-top: 20px;
+}
+
+/* 树的提示标签 */
+.tree-label {
+  position: absolute;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 20px;
+  white-space: nowrap;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+.tree-label:hover { transform: scale(1.1); }
+.tree-label.leaf-label { background: var(--orange); color: white; }
+.tree-label.branch-label { background: var(--green); color: white; }
+.tree-label.trunk-label { background: var(--sky-blue); color: var(--coffee); }
+.tree-label.root-label { background: var(--red-brown); color: white; }
+
+/* ========== 4. 互动诊断 ========== */
+.diagnose-section { background: white; }
+.diagnose-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  max-width: 450px;
+  margin: 0 auto;
+}
+.diagnose-btn {
+  padding: 10px 20px;
+  border-radius: 50px;
+  border: 2px solid var(--orange);
+  background: var(--cream);
+  color: var(--coffee);
+  font-size: 0.95rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.diagnose-btn:hover, .diagnose-btn.active {
+  background: var(--orange);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(246,166,79,0.3);
+}
+
+.diagnose-result {
+  display: none;
+  max-width: 450px;
+  margin: 30px auto 0;
+  animation: fadeUp 0.5s ease;
+}
+.diagnose-result.active { display: block; }
+
+.diagnose-path {
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.diagnose-step {
+  padding: 16px 20px;
+  font-size: 0.93rem;
+  line-height: 1.8;
+}
+.diagnose-step .step-tag {
+  display: inline-block;
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 2px 10px;
+  border-radius: 10px;
+  margin-right: 8px;
+}
+.diagnose-step.leaf-step { background: var(--orange-light); }
+.diagnose-step.leaf-step .step-tag { background: var(--orange); color: white; }
+.diagnose-step.branch-step { background: var(--green-light); }
+.diagnose-step.branch-step .step-tag { background: var(--green); color: white; }
+.diagnose-step.trunk-step { background: var(--blue-light); }
+.diagnose-step.trunk-step .step-tag { background: var(--sky-blue); color: var(--coffee); }
+.diagnose-step.root-step { background: var(--red-light); }
+.diagnose-step.root-step .step-tag { background: var(--red-brown); color: white; }
+
+.diagnose-action {
+  background: linear-gradient(135deg, var(--orange-light), var(--green-light));
+  padding: 20px 24px;
+  border-radius: var(--radius);
+  border-left: 4px solid var(--orange);
+  margin-top: 16px;
+}
+.diagnose-action .action-label {
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--orange);
+  margin-bottom: 6px;
+}
+.diagnose-action p {
+  font-size: 0.95rem;
+  line-height: 1.9;
+  color: var(--coffee);
+  font-style: italic;
+}
+
+/* ========== 5. 对话魔法盒 ========== */
+.magic-section { background: var(--cream); }
+.magic-box {
+  max-width: 450px;
+  margin: 0 auto;
+}
+.magic-pair {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 20px;
+  align-items: stretch;
+}
+.magic-old, .magic-new {
+  flex: 1;
+  padding: 16px;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  line-height: 1.8;
+  min-height: 100px;
+}
+.magic-old {
+  background: var(--red-light);
+  border: 1px solid rgba(158,63,47,0.15);
+  position: relative;
+}
+.magic-old::before {
+  content: '🤔';
+  position: absolute;
+  top: -12px;
+  left: 12px;
+  font-size: 1.2rem;
+}
+.magic-new {
+  background: var(--green-light);
+  border: 1px solid rgba(169,201,122,0.15);
+  position: relative;
+}
+.magic-new::before {
+  content: '💛';
+  position: absolute;
+  top: -12px;
+  left: 12px;
+  font-size: 1.2rem;
+}
+.magic-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--orange);
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+@media(max-width:500px) {
+  .magic-pair { flex-direction: column; }
+  .magic-arrow { transform: rotate(90deg); }
+}
+
+.magic-more {
+  text-align: center;
+  margin-top: 24px;
+}
+
+/* ========== 6. 目录地图 ========== */
+.map-section { background: white; }
+.map-group {
+  margin-bottom: 36px;
+}
+.map-group-title {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.map-group-title .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.map-group-title .dot.orange { background: var(--orange); }
+.map-group-title .dot.green { background: var(--green); }
+.map-group-title .dot.blue { background: var(--sky-blue); }
+.map-group-title .dot.red { background: var(--red-brown); }
+
+.map-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.map-chip {
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 1.5px solid transparent;
+}
+.map-chip.orange { background: var(--orange-light); color: var(--coffee); border-color: rgba(246,166,79,0.3); }
+.map-chip.orange:hover { background: var(--orange); color: white; }
+.map-chip.green { background: var(--green-light); color: var(--coffee); border-color: rgba(169,201,122,0.3); }
+.map-chip.green:hover { background: var(--green); color: white; }
+.map-chip.blue { background: var(--blue-light); color: var(--coffee); border-color: rgba(191,228,248,0.3); }
+.map-chip.blue:hover { background: var(--sky-blue); color: var(--coffee); }
+.map-chip.red { background: var(--red-light); color: var(--coffee); border-color: rgba(158,63,47,0.15); }
+.map-chip.red:hover { background: var(--red-brown); color: white; }
+
+/* 章节弹窗 */
+.chapter-modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(74,51,40,0.5);
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+.chapter-modal-overlay.active { display: flex; }
+.chapter-modal {
+  background: white;
+  border-radius: var(--radius);
+  padding: 28px;
+  max-width: 400px;
+  width: 100%;
+  box-shadow: 0 20px 60px rgba(74,51,40,0.2);
+  animation: modalIn 0.4s ease;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(30px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.chapter-modal h3 {
+  font-size: 1.2rem;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--orange-light);
+}
+.chapter-modal .modal-section {
+  margin-bottom: 14px;
+}
+.chapter-modal .modal-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--orange);
+  margin-bottom: 4px;
+}
+.chapter-modal .modal-text {
+  font-size: 0.93rem;
+  line-height: 1.8;
+  color: var(--coffee);
+}
+.chapter-modal .modal-action {
+  background: var(--green-light);
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--green);
+  margin-top: 16px;
+}
+.chapter-modal .modal-action-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--green);
+  margin-bottom: 4px;
+}
+.chapter-modal .close-modal {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #B89A7A;
+}
+
+/* ========== 7. 父母成长任务卡 ========== */
+.task-section { background: var(--cream); }
+.task-card-wrap {
+  max-width: 400px;
+  margin: 0 auto;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.task-card {
+  width: 100%;
+  background: linear-gradient(135deg, var(--sky-blue), var(--green-light));
+  border-radius: var(--radius);
+  padding: 32px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  transition: all 0.5s ease;
+  position: relative;
+  overflow: hidden;
+}
+.task-card::before {
+  content: '🌱';
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  font-size: 2rem;
+  opacity: 0.3;
+}
+.task-card .task-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--red-brown);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+.task-card .task-text {
+  font-size: 1.2rem;
+  line-height: 2;
+  color: var(--coffee);
+  font-weight: 600;
+}
+.task-card.switching {
+  opacity: 0;
+  transform: translateY(-20px) rotateX(10deg);
+}
+.task-draw-btn {
+  margin-top: 24px;
+}
+
+/* ========== 8. 结尾 ========== */
+.ending-section {
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(180deg, var(--cream) 0%, var(--orange-light) 100%);
+  padding: 60px 20px 80px;
+}
+.ending-section h2 {
+  font-size: 1.6rem;
+  font-weight: 900;
+  margin-bottom: 20px;
+  color: var(--coffee);
+}
+.ending-section .ending-quote {
+  font-size: 1rem;
+  line-height: 2.2;
+  color: #8B7355;
+  max-width: 380px;
+  margin-bottom: 36px;
+}
+.ending-btns {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* 页脚 */
+footer {
+  text-align: center;
+  padding: 24px;
+  font-size: 0.8rem;
+  color: #B89A7A;
+  background: var(--cream);
+}
+
+/* ========== 分割装饰线 ========== */
+.divider {
+  width: 60px;
+  height: 3px;
+  background: var(--orange);
+  margin: 0 auto 40px;
+  border-radius: 2px;
+  opacity: 0.5;
+}
+
+/* ========== 导航栏 ========== */
+.top-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(255,248,237,0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: 100;
+  padding: 10px 0;
+  box-shadow: 0 1px 10px rgba(74,51,40,0.06);
+  transition: transform 0.3s ease;
+}
+.top-nav.hidden { transform: translateY(-100%); }
+.nav-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--coffee);
+  flex: 0 0 auto;
+}
+.nav-title .en {
+  display: inline;
+  margin-left: 6px;
+  font-size: 0.72em;
+}
+.nav-dots {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 2px 0 2px 12px;
+}
+.nav-dots::-webkit-scrollbar {
+  display: none;
+}
+.nav-dot {
+  width: auto;
+  min-width: max-content;
+  height: auto;
+  border-radius: 999px;
+  border: 1px solid rgba(74,51,40,0.1);
+  background: rgba(255,255,255,0.58);
+  color: #8B7355;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.78rem;
+  line-height: 1.2;
+  padding: 5px 10px;
+  transition: all 0.3s ease;
+}
+.nav-dot .en {
+  display: inline;
+  margin: 0 0 0 4px;
+  font-size: 0.78em;
+  opacity: 0.68;
+}
+.nav-dot.active {
+  background: var(--orange);
+  color: white;
+  border-color: transparent;
+  box-shadow: 0 4px 12px rgba(246,166,79,0.24);
+}
+
+@media(max-width:720px) {
+  .nav-inner {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .nav-dots {
+    width: 100%;
+    padding-left: 0;
+  }
+}
+
+/* ========== 树冠动画 ========== */
+@keyframes treeSway {
+  0%, 100% { transform: rotate(-0.5deg); }
+  50% { transform: rotate(0.5deg); }
+}
+.tree-crown-group {
+  animation: treeSway 4s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+/* 飘落树叶 */
+.falling-leaf {
+  position: absolute;
+  animation: fall linear infinite;
+  pointer-events: none;
+  font-size: 1rem;
+  opacity: 0.4;
+}
+@keyframes fall {
+  0% { transform: translateY(-10px) rotate(0deg); opacity: 0.4; }
+  100% { transform: translateY(350px) rotate(360deg); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== 导航栏 ===== -->
+<nav class="top-nav" id="topNav">
+  <div class="nav-inner">
+    <span class="nav-title">🌳 家庭成长树 <span class="en">Family Growth Tree</span></span>
+    <div class="nav-dots">
+      <button class="nav-dot active" data-section="0">首页 <span class="en">Home</span></button>
+      <button class="nav-dot" data-section="1">剧场 <span class="en">Scenes</span></button>
+      <button class="nav-dot" data-section="2">成长树 <span class="en">Tree</span></button>
+      <button class="nav-dot" data-section="3">诊断 <span class="en">Check</span></button>
+      <button class="nav-dot" data-section="4">对话 <span class="en">Words</span></button>
+      <button class="nav-dot" data-section="5">目录 <span class="en">Map</span></button>
+      <button class="nav-dot" data-section="6">练习 <span class="en">Practice</span></button>
+      <button class="nav-dot" data-section="7">结尾 <span class="en">Close</span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== 1. Hero 首页 ===== -->
+<section class="hero" id="sec0">
+  <div class="hero-bg">
+    <span class="leaf-float">🍃</span>
+    <span class="leaf-float">🌿</span>
+    <span class="leaf-float">☘️</span>
+    <span class="leaf-float">🍂</span>
+    <span class="leaf-float">🌱</span>
+    <span class="leaf-float">🌻</span>
+  </div>
+  <h1>你，是孩子的前传 <span class="en">You Are Your Child's Prequel</span></h1>
+  <p class="subtitle">青春期父母的自我成长互动地图 <span class="en">An interactive self-growth map for parents of adolescents</span></p>
+  <div class="hero-book-tree" id="heroTree"><svg viewBox="0 0 280 320" xmlns="http://www.w3.org/2000/svg"><defs><filter id="softShadow"><fegaussianblur in="SourceAlpha" stdDeviation="3"></fegaussianblur><feoffset dy="2"></feoffset><fecomponenttransfer><fefunca type="linear" slope="0.15"></fefunca></fecomponenttransfer><femerge><femergenode></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter></defs><g filter="url(#softShadow)"><path d="M60 240 L60 180 Q60 160 80 155 L140 140 L200 155 Q220 160 220 180 L220 240 Z" fill="#FDECD0" stroke="#D4A96A" stroke-width="1.5"></path><path d="M60 240 L140 225 L140 140 L60 155 Z" fill="#FFF8ED" stroke="#D4A96A" stroke-width="0.5" opacity="0.6"></path><line x1="75" y1="200" x2="130" y2="190" stroke="#D4A96A" stroke-width="1" opacity="0.3"></line><line x1="75" y1="210" x2="125" y2="202" stroke="#D4A96A" stroke-width="1" opacity="0.3"></line><line x1="150" y1="192" x2="205" y2="202" stroke="#D4A96A" stroke-width="1" opacity="0.3"></line><line x1="150" y1="202" x2="200" y2="212" stroke="#D4A96A" stroke-width="1" opacity="0.3"></line></g><rect x="130" y="100" width="20" height="60" rx="6" fill="#C4956A" stroke="#A67C52" stroke-width="1"></rect><g style="animation:treeSway 4s ease-in-out infinite;transform-origin:140px 140px"><ellipse cx="140" cy="80" rx="75" ry="55" fill="#E8F4D4" stroke="#A9C97A" stroke-width="2" opacity="0.9"></ellipse><ellipse cx="95" cy="95" rx="35" ry="28" fill="#E8F4D4" stroke="none"></ellipse><ellipse cx="185" cy="90" rx="35" ry="28" fill="#E8F4D4" stroke="none"></ellipse><text x="80" y="60" font-size="14" opacity="0.6">🍃</text><text x="175" y="55" font-size="12" opacity="0.5">🍃</text><text x="140" y="45" font-size="15" opacity="0.4">🌿</text><text x="110" y="50" font-size="10" opacity="0.5">🌱</text><text x="170" y="72" font-size="11" opacity="0.5">🌿</text><circle cx="105" cy="78" r="4" fill="#F6A64F" opacity="0.7"></circle><circle cx="170" cy="72" r="3.5" fill="#F6A64F" opacity="0.6"></circle><circle cx="140" cy="65" r="3" fill="#9E3F2F" opacity="0.5"></circle></g></svg></div>
+  <p class="quote">孩子不会长成你刻意修剪的样子，他会悄悄长成你在岁月里挺拔的样子。<span class="en">Children do not become what you deliberately trim them into; they quietly grow toward the way you stand through life.</span></p>
+  <a href="#sec1" class="btn btn-primary">开始探索 ↓ <span class="en">Start exploring</span></a>
+  <div class="scroll-hint">↓ 向下滑动探索 <span class="en">Scroll to explore</span></div>
+</section>
+
+<!-- ===== 2. 青春期失重感小剧场 ===== -->
+<section class="theater-section" id="sec1">
+  <div class="container">
+    <div class="fade-in">
+      <h2 class="section-title">青春期失重感小剧场 <span class="en">Mini Scenes of Adolescent Weightlessness</span></h2>
+      <p class="section-subtitle">点击卡片，看看背后藏着什么 <span class="en">Tap a card to see what may be hidden underneath</span></p>
+    </div>
+    <div class="theater-cards">
+      <div class="flip-card fade-in" onclick="this.classList.toggle(&#39;flipped&#39;)">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <span class="card-icon">🚪</span>
+            "砰"的一声关门 <span class="en">A door slams shut</span>
+          </div>
+          <div class="flip-card-back">
+            这不是孩子不爱你了，而是他正在经历一场"分离风暴"——他需要自己的空间，来练习成为一个独立的人。给他一点时间，也给自己一点耐心。<span class="en">It does not mean your child no longer loves you. They are practicing separation and independence. Give them space, and give yourself patience.</span>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card fade-in" onclick="this.classList.toggle(&#39;flipped&#39;)">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <span class="card-icon">😤</span>
+            "你别管我！" <span class="en">"Leave me alone!"</span>
+          </div>
+          <div class="flip-card-back">
+            这句"别管我"的潜台词往往是："我不知道怎么处理这些情绪，但我希望你们还在。"父母要做的，不是修理孩子，而是做一棵他随时可以回来靠的大树。<span class="en">Under that sentence may be: "I do not know how to handle these feelings, but I still need you nearby."</span>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card fade-in" onclick="this.classList.toggle(&#39;flipped&#39;)">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <span class="card-icon">🤐</span>
+            曾经的小尾巴，突然沉默了 <span class="en">The little shadow suddenly goes quiet</span>
+          </div>
+          <div class="flip-card-back">
+            青春期的沉默，不是冷漠，而是一种"我正在消化自己"的方式。他不是不想说，而是还不知道怎么说。温柔地留一盏灯，比追问一百句更有效。<span class="en">Silence in adolescence is often not coldness, but a private effort to digest the self. A quiet light works better than a hundred questions.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 3. 核心模型：根-干-枝-叶成长树 ===== -->
+<section class="tree-section" id="sec2">
+  <div class="container">
+    <div class="fade-in">
+      <h2 class="section-title">家庭成长树 🌳 <span class="en">The Family Growth Tree</span></h2>
+      <p class="section-subtitle">点击树的四个区域，理解问题的全貌 <span class="en">Tap the four parts of the tree to understand the whole picture</span></p>
+    </div>
+    <div class="tree-container fade-in">
+      <svg class="tree-svg" viewBox="0 0 320 480" xmlns="http://www.w3.org/2000/svg">
+        <!-- 根 -->
+        <g class="tree-zone" id="zoneRoot" onclick="showTreeExplain(&#39;root&#39;)">
+          <ellipse cx="160" cy="440" rx="130" ry="40" fill="#F8E0DA" stroke="#9E3F2F" stroke-width="2" opacity="0.8"></ellipse>
+          <path d="M80 420 Q100 460 120 430 Q140 470 160 440 Q180 475 200 435 Q220 465 240 425" stroke="#9E3F2F" stroke-width="3" fill="none" stroke-linecap="round"></path>
+          <path d="M100 435 Q130 410 160 435 Q190 408 220 432" stroke="#9E3F2F" stroke-width="2" fill="none" opacity="0.5"></path>
+          <text x="160" y="452" text-anchor="middle" font-size="14" fill="#9E3F2F" font-weight="700" font-family="inherit">根</text>
+        </g>
+        <!-- 干 -->
+        <g class="tree-zone" id="zoneTrunk" onclick="showTreeExplain(&#39;trunk&#39;)">
+          <rect x="138" y="260" width="44" height="170" rx="8" fill="#E0F2FE" stroke="#7BB8E0" stroke-width="2"></rect>
+          <rect x="142" y="265" width="36" height="160" rx="6" fill="#BFE4F8" stroke="none"></rect>
+          <text x="160" y="350" text-anchor="middle" font-size="14" fill="#4A3328" font-weight="700" font-family="inherit">干</text>
+        </g>
+        <!-- 枝 -->
+        <g class="tree-zone tree-crown-group" id="zoneBranch" onclick="showTreeExplain(&#39;branch&#39;)">
+          <path d="M160 260 Q120 220 90 180" stroke="#A9C97A" stroke-width="6" fill="none" stroke-linecap="round"></path>
+          <path d="M160 260 Q200 210 240 175" stroke="#A9C97A" stroke-width="6" fill="none" stroke-linecap="round"></path>
+          <path d="M160 250 Q140 200 130 160" stroke="#A9C97A" stroke-width="5" fill="none" stroke-linecap="round"></path>
+          <path d="M160 250 Q180 195 195 155" stroke="#A9C97A" stroke-width="5" fill="none" stroke-linecap="round"></path>
+          <ellipse cx="90" cy="175" rx="40" ry="30" fill="#E8F4D4" stroke="#A9C97A" stroke-width="2"></ellipse>
+          <ellipse cx="240" cy="170" rx="40" ry="30" fill="#E8F4D4" stroke="#A9C97A" stroke-width="2"></ellipse>
+          <ellipse cx="130" cy="155" rx="35" ry="25" fill="#E8F4D4" stroke="#A9C97A" stroke-width="1.5"></ellipse>
+          <ellipse cx="195" cy="150" rx="35" ry="25" fill="#E8F4D4" stroke="#A9C97A" stroke-width="1.5"></ellipse>
+          <text x="90" y="180" text-anchor="middle" font-size="12" fill="#4A3328" font-weight="600" font-family="inherit">能力</text>
+          <text x="240" y="175" text-anchor="middle" font-size="12" fill="#4A3328" font-weight="600" font-family="inherit">力量</text>
+          <text x="160" y="237" text-anchor="middle" font-size="13" fill="#4A3328" font-weight="700" font-family="inherit">枝</text>
+        </g>
+        <!-- 叶 -->
+        <g class="tree-zone" id="zoneLeaf" onclick="showTreeExplain(&#39;leaf&#39;)">
+          <ellipse cx="160" cy="90" rx="100" ry="70" fill="#FDECD0" stroke="#F6A64F" stroke-width="2" opacity="0.9"></ellipse>
+          <ellipse cx="100" cy="110" rx="45" ry="35" fill="#FDECD0" stroke="none"></ellipse>
+          <ellipse cx="220" cy="105" rx="45" ry="35" fill="#FDECD0" stroke="none"></ellipse>
+          <text x="160" y="95" text-anchor="middle" font-size="15" fill="#9E3F2F" font-weight="700" font-family="inherit">叶</text>
+          <!-- 小树叶装饰 -->
+          <text x="80" y="75" font-size="16" opacity="0.6">🍃</text>
+          <text x="230" y="70" font-size="14" opacity="0.6">🍃</text>
+          <text x="160" y="45" font-size="18" opacity="0.5">🍃</text>
+          <text x="110" y="55" font-size="12" opacity="0.5">🌿</text>
+          <text x="200" y="50" font-size="13" opacity="0.5">🌿</text>
+        </g>
+      </svg>
+      <!-- 飘落树叶容器 -->
+      <div id="fallingLeaves"></div>
+    </div>
+    <p class="tree-hint fade-in">👆 点击树的四个区域查看详解 <span class="en">Tap the four areas for details</span></p>
+    <!-- 解释卡片 -->
+    <div class="tree-explain leaf-explain" id="explainLeaf">
+      <h3>🍃 叶 — 日常风暴，看得见的问题 <span class="en">Leaves: visible daily storms</span></h3>
+      <p>叶，是最容易看见的问题：厌学、网瘾、撒谎、情绪失控、早恋、外貌焦虑、拖延、自伤风险……叶子发黄，不一定是叶子的错。向上看，可能是枝干根出了问题。别急着摘叶子，先看看这棵树的根部是否缺水。<span class="en">Leaves are the visible problems: school refusal, internet overuse, lying, emotional outbursts, romance, body anxiety, procrastination. A yellow leaf may point to the branches, trunk, or roots.</span></p>
+    </div>
+    <div class="tree-explain branch-explain" id="explainBranch">
+      <h3>🌿 枝 — 核心能力，孩子内在的力量 <span class="en">Branches: inner capacities</span></h3>
+      <p>枝，是孩子的核心能力：安全感、自信心、情绪管理、成长型思维、抗挫力、内驱力、社交力、爱情观、金钱观、思辨力、规划力。枝条粗壮，叶子才能承受风雨。父母的工作不是替孩子长枝，而是创造阳光雨露让枝条自己伸展。<span class="en">Branches are capacities such as security, confidence, emotional regulation, resilience, motivation, social skills, values, judgment, and planning.</span></p>
+    </div>
+    <div class="tree-explain trunk-explain" id="explainTrunk">
+      <h3>🪵 干 — 亲子关系，爱与规则的通道 <span class="en">Trunk: the parent-child channel</span></h3>
+      <p>干，是亲子关系模式：边界、规则、沟通、冲突处理、陪伴、信任。主干堵塞，心理营养就无法向上传递。再好的根，再壮的枝，如果树干裂了，整棵树都站不稳。好的亲子关系，是畅通的通道，而不是一堵墙。<span class="en">The trunk is the relationship pattern: boundaries, rules, communication, repair, companionship, and trust. It carries love and structure upward.</span></p>
+    </div>
+    <div class="tree-explain root-explain" id="explainRoot">
+      <h3>🌱 根 — 家庭氛围，父母自身与家庭系统 <span class="en">Roots: the family atmosphere</span></h3>
+      <p>根，是家庭氛围：父母的自我成长、夫妻关系、代际传承、家庭文化。根深，孩子才有稳定的底气。父母不成长，根就浅；父母活出光，根就牢。家庭树的健康，从来不是从叶子开始修的，而是从根开始养的。<span class="en">Roots are the family atmosphere: parents' own growth, the couple relationship, intergenerational patterns, and family culture.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 4. 互动诊断 ===== -->
+<section class="diagnose-section" id="sec3">
+  <div class="container">
+    <div class="fade-in">
+      <h2 class="section-title">今天你家哪片叶子黄了？🔍 <span class="en">Which Leaf Is Yellow Today?</span></h2>
+      <p class="section-subtitle">选择最困扰你的问题，我们一起追踪到根源 <span class="en">Choose the issue that troubles you most, then trace it back to its roots</span></p>
+    </div>
+    <div class="diagnose-options fade-in">
+      <button class="diagnose-btn" data-key="phone">📱 孩子沉迷手机 <span class="en">Phone overuse</span></button>
+      <button class="diagnose-btn" data-key="silent">🤐 孩子不愿沟通 <span class="en">Won't talk</span></button>
+      <button class="diagnose-btn" data-key="talkback">😤 孩子总顶嘴 <span class="en">Talks back</span></button>
+      <button class="diagnose-btn" data-key="procrastinate">⏰ 孩子拖延作业 <span class="en">Homework delay</span></button>
+      <button class="diagnose-btn" data-key="emotion">😢 孩子情绪崩溃 <span class="en">Meltdowns</span></button>
+      <button class="diagnose-btn" data-key="confidence">😔 孩子缺乏自信 <span class="en">Low confidence</span></button>
+      <button class="diagnose-btn" data-key="love">💕 孩子早恋 <span class="en">Young romance</span></button>
+      <button class="diagnose-btn" data-key="looks">🪞 孩子外貌焦虑 <span class="en">Body anxiety</span></button>
+    </div>
+    <div class="diagnose-result" id="diagnoseResult"></div>
+  </div>
+</section>
+
+<!-- ===== 5. 对话魔法盒 ===== -->
+<section class="magic-section" id="sec4">
+  <div class="container">
+    <div class="fade-in">
+      <h2 class="section-title">对话魔法盒 ✨ <span class="en">The Conversation Magic Box</span></h2>
+      <p class="section-subtitle">把说教变成共情，把命令变成提问 <span class="en">Turn lectures into empathy, and commands into questions</span></p>
+    </div>
+    <div class="magic-box fade-in" id="magicBox"></div>
+    <div class="magic-more fade-in">
+      <button class="btn btn-secondary" id="magicNextBtn" onclick="showNextMagic()">换一批温柔说法 💛 <span class="en">Show more gentle words</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 6. 目录地图 ===== -->
+<section class="map-section" id="sec5">
+  <div class="container">
+    <div class="fade-in">
+      <h2 class="section-title">全书导览：38章成长地图 📚 <span class="en">Book Guide: 38-Chapter Growth Map</span></h2>
+      <p class="section-subtitle">点击任意章节卡片，查看核心要点 <span class="en">Tap any chapter card to view its key ideas</span></p>
+    </div>
+    <!-- 根 -->
+    <div class="map-group fade-in">
+      <div class="map-group-title"><span class="dot red"></span>根 · 家庭氛围的滋养 <span class="en">Roots · Nourishing the Family Atmosphere</span></div>
+      <div class="map-chips">
+        <span class="map-chip red" onclick="showChapter(&#39;root&#39;,&#39;自我成长&#39;)">自我成长 <span class="en">Self-growth</span></span>
+        <span class="map-chip red" onclick="showChapter(&#39;root&#39;,&#39;夫妻关系&#39;)">夫妻关系 <span class="en">Couple relationship</span></span>
+        <span class="map-chip red" onclick="showChapter(&#39;root&#39;,&#39;代际传承&#39;)">代际传承 <span class="en">Family patterns</span></span>
+        <span class="map-chip red" onclick="showChapter(&#39;root&#39;,&#39;家庭文化&#39;)">家庭文化 <span class="en">Family culture</span></span>
+      </div>
+    </div>
+    <!-- 干 -->
+    <div class="map-group fade-in">
+      <div class="map-group-title"><span class="dot blue"></span>干 · 亲子关系的重塑 <span class="en">Trunk · Rebuilding the Parent-Child Relationship</span></div>
+      <div class="map-chips">
+        <span class="map-chip blue" onclick="showChapter(&#39;trunk&#39;,&#39;确立边界&#39;)">确立边界 <span class="en">Boundaries</span></span>
+        <span class="map-chip blue" onclick="showChapter(&#39;trunk&#39;,&#39;制定规则&#39;)">制定规则 <span class="en">Rules</span></span>
+        <span class="map-chip blue" onclick="showChapter(&#39;trunk&#39;,&#39;有效沟通&#39;)">有效沟通 <span class="en">Communication</span></span>
+        <span class="map-chip blue" onclick="showChapter(&#39;trunk&#39;,&#39;冲突处理&#39;)">冲突处理 <span class="en">Conflict repair</span></span>
+        <span class="map-chip blue" onclick="showChapter(&#39;trunk&#39;,&#39;高质量陪伴&#39;)">高质量陪伴 <span class="en">Presence</span></span>
+        <span class="map-chip blue" onclick="showChapter(&#39;trunk&#39;,&#39;信任构建&#39;)">信任构建 <span class="en">Trust</span></span>
+        <span class="map-chip blue" onclick="showChapter(&#39;trunk&#39;,&#39;家有少女&#39;)">家有少女 <span class="en">Daughters</span></span>
+        <span class="map-chip blue" onclick="showChapter(&#39;trunk&#39;,&#39;家有少年&#39;)">家有少年 <span class="en">Sons</span></span>
+        <span class="map-chip blue" onclick="showChapter(&#39;trunk&#39;,&#39;二孩家庭&#39;)">二孩家庭 <span class="en">Two-child family</span></span>
+        <span class="map-chip blue" onclick="showChapter(&#39;trunk&#39;,&#39;离异家庭&#39;)">离异家庭 <span class="en">Divorced family</span></span>
+      </div>
+    </div>
+    <!-- 枝 -->
+    <div class="map-group fade-in">
+      <div class="map-group-title"><span class="dot green"></span>枝 · 核心能力的唤醒 <span class="en">Branches · Awakening Core Capacities</span></div>
+      <div class="map-chips">
+        <span class="map-chip green" onclick="showChapter(&#39;branch&#39;,&#39;安全感&#39;)">安全感 <span class="en">Security</span></span>
+        <span class="map-chip green" onclick="showChapter(&#39;branch&#39;,&#39;自信心&#39;)">自信心 <span class="en">Confidence</span></span>
+        <span class="map-chip green" onclick="showChapter(&#39;branch&#39;,&#39;情绪管理&#39;)">情绪管理 <span class="en">Emotion skills</span></span>
+        <span class="map-chip green" onclick="showChapter(&#39;branch&#39;,&#39;成长型思维&#39;)">成长型思维 <span class="en">Growth mindset</span></span>
+        <span class="map-chip green" onclick="showChapter(&#39;branch&#39;,&#39;抗挫力&#39;)">抗挫力 <span class="en">Resilience</span></span>
+        <span class="map-chip green" onclick="showChapter(&#39;branch&#39;,&#39;内驱力&#39;)">内驱力 <span class="en">Motivation</span></span>
+        <span class="map-chip green" onclick="showChapter(&#39;branch&#39;,&#39;社交力&#39;)">社交力 <span class="en">Social skills</span></span>
+        <span class="map-chip green" onclick="showChapter(&#39;branch&#39;,&#39;爱情观&#39;)">爱情观 <span class="en">Love values</span></span>
+        <span class="map-chip green" onclick="showChapter(&#39;branch&#39;,&#39;金钱观&#39;)">金钱观 <span class="en">Money values</span></span>
+        <span class="map-chip green" onclick="showChapter(&#39;branch&#39;,&#39;思辨力&#39;)">思辨力 <span class="en">Critical thinking</span></span>
+        <span class="map-chip green" onclick="showChapter(&#39;branch&#39;,&#39;规划力&#39;)">规划力 <span class="en">Planning</span></span>
+      </div>
+    </div>
+    <!-- 叶 -->
+    <div class="map-group fade-in">
+      <div class="map-group-title"><span class="dot orange"></span>叶 · 日常风暴的守望 <span class="en">Leaves · Holding Daily Storms</span></div>
+      <div class="map-chips">
+        <span class="map-chip orange" onclick="showChapter(&#39;leaf&#39;,&#39;课外班&#39;)">课外班 <span class="en">Extra classes</span></span>
+        <span class="map-chip orange" onclick="showChapter(&#39;leaf&#39;,&#39;学校学习&#39;)">学校学习 <span class="en">School learning</span></span>
+        <span class="map-chip orange" onclick="showChapter(&#39;leaf&#39;,&#39;校园霸凌&#39;)">校园霸凌 <span class="en">Bullying</span></span>
+        <span class="map-chip orange" onclick="showChapter(&#39;leaf&#39;,&#39;早恋&#39;)">早恋 <span class="en">Romance</span></span>
+        <span class="map-chip orange" onclick="showChapter(&#39;leaf&#39;,&#39;外貌焦虑&#39;)">外貌焦虑 <span class="en">Body anxiety</span></span>
+        <span class="map-chip orange" onclick="showChapter(&#39;leaf&#39;,&#39;沉迷网络&#39;)">沉迷网络 <span class="en">Internet overuse</span></span>
+        <span class="map-chip orange" onclick="showChapter(&#39;leaf&#39;,&#39;撒谎&#39;)">撒谎 <span class="en">Lying</span></span>
+        <span class="map-chip orange" onclick="showChapter(&#39;leaf&#39;,&#39;拖延&#39;)">拖延 <span class="en">Procrastination</span></span>
+        <span class="map-chip orange" onclick="showChapter(&#39;leaf&#39;,&#39;心理健康&#39;)">心理健康 <span class="en">Mental health</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 章节弹窗 -->
+<div class="chapter-modal-overlay" id="chapterModal">
+  <div class="chapter-modal" id="chapterModalContent" style="position:relative;">
+    <button class="close-modal" onclick="closeChapterModal()">✕</button>
+    <h3 id="modalTitle">成长型思维</h3>
+    <div class="modal-section">
+      <div class="modal-label">📌 关键词 <span class="en">Keywords</span></div>
+      <div class="modal-text" id="modalKeywords">可塑 · 努力 · 从错误学习</div>
+    </div>
+    <div class="modal-section">
+      <div class="modal-label">⚠️ 父母常见误区 <span class="en">Common parent trap</span></div>
+      <div class="modal-text" id="modalMistake">孩子考试失败就说"你就是不擅长这个"。</div>
+    </div>
+    <div class="modal-section">
+      <div class="modal-label">💡 孩子真正需要 <span class="en">What the child truly needs</span></div>
+      <div class="modal-text" id="modalNeed">相信能力可以通过努力增长，把失败当作学习机会。</div>
+    </div>
+    <div class="modal-action">
+      <div class="modal-action-label">🎯 今日行动练习 <span class="en">Today's action practice</span></div>
+      <div class="modal-text" id="modalAction">下次孩子遇到困难时，说"你只是还没学会，不是学不会"而不是"你不会"。</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 7. 父母成长任务卡 ===== -->
+<section class="task-section" id="sec6">
+  <div class="container">
+    <div class="fade-in">
+      <h2 class="section-title">今日小练习 🎴 <span class="en">Today's Small Practice</span></h2>
+      <p class="section-subtitle">每天一张成长卡，慢慢成为更好的父母 <span class="en">One growth card a day, one steadier parent at a time</span></p>
+    </div>
+    <div class="task-card-wrap fade-in">
+      <div class="task-card" id="taskCard">
+        <div class="task-label">🌱 今日练习 <span class="en">Today's practice</span></div>
+        <div class="task-text" id="taskText">今天回想：我是不是正在重复原生家庭的旧剧本？<span class="en">Reflect today: am I repeating an old script from my family of origin?</span></div>
+      </div>
+      <button class="btn btn-secondary task-draw-btn" onclick="drawTask()">再抽一张 🎲 <span class="en">Draw another card</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 8. 结尾 ===== -->
+<section class="ending-section" id="sec7">
+  <div class="fade-in">
+    <h2>成为那束光，活成那棵树 🌳 <span class="en">Become the Light. Live Like the Tree.</span></h2>
+    <p class="ending-quote">青春期不是一场战争，而是一场共同成长。<br>父母不是孩子的修剪师，<br>而是家庭土壤的园丁。<span class="en">Adolescence is not a war. It is shared growth. Parents are not the child's pruners, but the gardeners of the family soil.</span></p>
+    <div class="ending-btns">
+      <a href="#sec0" class="btn btn-primary">重新探索成长树 <span class="en">Explore again</span></a>
+      <button class="btn btn-secondary" onclick="savePractice()">保存今日练习 <span class="en">Save practice</span></button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>《你，是孩子的前传》— 陈行甲 · 家庭成长树互动导览 <span class="en">Interactive Family Growth Tree Guide</span></p>
+  <p class="footer-credit">Elian Design <a href="https://yonge6.github.io/Elian/" target="_blank" rel="noopener noreferrer">https://yonge6.github.io/Elian/</a></p>
+</footer>
+
+<script>
+// ========== 数据 ==========
+
+// 诊断数据
+const diagnoseData = {
+  phone: {
+    leaf: '沉迷手机，看起来是行为问题。',
+    branch: '可能是价值感不足、社交力弱、情绪调节能力欠缺。在虚拟世界里，他能获得现实中缺失的成就感和连接感。',
+    trunk: '亲子沟通是否充满指责？陪伴是否只是"人在心不在"？当家庭温度不够，手机就成了最温暖的避难所。',
+    root: '父母自己的焦虑、夫妻关系、家庭氛围——是否让孩子在现实中缺少安全感？当家里有人在"屏不离手"，孩子很难不模仿。',
+    action: '今天先不急着没收手机，试着问一句："最近现实里有什么事，让你特别想躲进手机里？"'
+  },
+  silent: {
+    leaf: '孩子不愿沟通，像是关上了心门。',
+    branch: '可能是情绪管理能力不足，不知如何表达；也可能是安全感不够，害怕说了会被否定或嘲笑。',
+    trunk: '回顾过去的对话模式——是倾听多还是评价多？孩子关闭心门，往往是因为每次打开都被"修"。',
+    root: '家庭中是否有"不允许表达情绪"的文化？父母的情绪表达方式，是孩子学习沟通的第一课。',
+    action: '今天不说教，只做一件事：认真听孩子说完一段话，然后重复他的最后一句话，说"原来你是这么想的"。'
+  },
+  talkback: {
+    leaf: '顶嘴、对抗，亲子关系进入"交战模式"。',
+    branch: '孩子在练习独立思考和自我表达，这是成长。但方式粗暴，说明情绪管理和社交力需要引导。',
+    trunk: '是"谁说了算"的权力争夺，还是"我需要被尊重"的呐喊？亲子关系中，边界模糊是最大的导火索。',
+    root: '家庭中的权力结构是什么样的？夫妻间的沟通方式是否也成为孩子的"模板"？孩子顶的其实不是父母，是"被控制"的感觉。',
+    action: '下次孩子顶嘴时，试着深呼吸，然后说："我听到了。你能用另一种方式再说一遍吗？我想认真听。"'
+  },
+  procrastinate: {
+    leaf: '拖延作业，是执行力出了问题吗？',
+    branch: '可能是内驱力不足、时间规划力弱、抗挫力低——面对困难任务就退缩，背后是"我做不到"的恐惧。',
+    trunk: '作业时间是否变成了亲子战场？如果每次写作业都伴随催促、指责，孩子的大脑会把"作业"和"痛苦"绑定在一起。',
+    root: '父母的完美主义、对成绩的焦虑、对失败的恐惧——这些"家庭情绪遗产"，是否让孩子在做任何事之前就感到沉重？',
+    action: '今天试试把"快去写作业"换成"今天想先从哪一科开始？需要我帮你看一下时间安排吗？"'
+  },
+  emotion: {
+    leaf: '情绪崩溃、大哭大闹或突然爆发。',
+    branch: '情绪管理能力是青春期最重要的功课之一。情绪崩溃不是"脆弱"，是情绪容器容量不够，溢出来了。',
+    trunk: '孩子崩溃时，父母是"一起崩溃"还是"稳稳接住"？亲子间的情绪传染，比任何道理都更快。',
+    root: '家庭中是否允许"脆弱"存在？父母自己难过时会怎样处理？孩子的情绪表达方式，是家庭情绪文化的镜像。',
+    action: '今天孩子再崩溃时，什么都不说，轻轻递一杯温水，坐旁边安静陪伴。让情绪先流完，再谈事情。'
+  },
+  confidence: {
+    leaf: '自卑、胆怯、总说"我不行"。',
+    branch: '自信心的根基是安全感和成长型思维。当孩子反复听到"你看看别人"，自信心就会像被剪掉枝叶的小树。',
+    trunk: '亲子间的评价方式——是鼓励尝试还是纠正错误？孩子需要的是"我知道你在努力"，而不是"你为什么没做到"。',
+    root: '父母是否也经常自我否定？夫妻之间是互相欣赏还是互相挑剔？孩子的自信，从父母的眼神和语气里长出来。',
+    action: '今天找出一个孩子做得好的小事（哪怕很微小），认真地说一遍："我注意到你……，我觉得你很棒。"'
+  },
+  love: {
+    leaf: '早恋、对异性特别在意，是"洪水猛兽"吗？',
+    branch: '爱情观正在形成期。这是孩子学习亲密关系、理解自己情感需求的重要阶段，堵不如疏。',
+    trunk: '父母的态度决定孩子的选择——是"我理解你在长大"，还是"你太小了不懂事"？被理解的孩子，更愿意跟父母谈心里话。',
+    root: '夫妻关系是孩子爱情观的第一个模板。父母之间的相处方式，会悄悄写入孩子对"爱"的定义里。',
+    action: '今天不追问，试着找一个轻松的时机说："如果你有一天对谁有好感，随时可以跟我聊聊，我不会评判你。"'
+  },
+  looks: {
+    leaf: '外貌焦虑、总觉得自己不好看、身材差。',
+    branch: '自我认同和自尊感正在建立中。青春期的身体变化本身就带来不安，外界的评价会放大这种焦虑。',
+    trunk: '家里是否经常讨论外貌、体重？孩子收到的评价中，有多少是关于"你这个人"而不是"你长什么样"？',
+    root: '家庭文化中对"美"的定义是什么？父母自己的身体焦虑是否也在影响孩子？接纳自己，是教会孩子接纳自己的第一步。',
+    action: '今天对孩子说一次："你笑起来的样子特别好看。" 让孩子知道，最美的样子不是外表，是快乐。'
+  }
+};
+
+const diagnoseEnglish = {
+  phone: {
+    leaf: 'Phone overuse looks like a behavior problem.',
+    branch: 'It may reflect unmet needs for value, connection, achievement, or emotional regulation.',
+    trunk: 'If communication at home is full of criticism, the phone can become a warm shelter.',
+    root: 'Parents\' anxiety, screen habits, couple tension, and the family atmosphere may all shape the child\'s sense of safety.',
+    action: 'Instead of confiscating the phone first, ask: "What in real life has made you want to hide in your phone lately?"'
+  },
+  silent: {
+    leaf: 'The child does not want to talk, as if the door is closed.',
+    branch: 'They may lack words for feelings, or fear being judged, mocked, or corrected.',
+    trunk: 'Look back at the conversation pattern: more listening, or more evaluating?',
+    root: 'Does the family culture allow emotion to be expressed safely?',
+    action: 'Today, do not lecture. Listen to one full thought and say: "So this is how you see it."'
+  },
+  talkback: {
+    leaf: 'Talking back turns the relationship into a battlefield.',
+    branch: 'The child is practicing independent thinking, but still needs guidance in expression and emotional control.',
+    trunk: 'This may be less about power and more about the need to be respected.',
+    root: 'Family power patterns and couple communication may have become the child\'s template.',
+    action: 'When the child talks back, breathe first, then say: "I hear you. Can you say it again in another way? I want to listen."'
+  },
+  procrastinate: {
+    leaf: 'Homework procrastination looks like an executive-function issue.',
+    branch: 'Behind it may be weak planning, low resilience, or fear of "I cannot do it."',
+    trunk: 'If homework has become a daily battlefield, the brain links homework with pain.',
+    root: 'Parents\' perfectionism and fear around grades can make every task feel heavy.',
+    action: 'Try replacing "Go do homework now" with "Which subject would you like to start with?"'
+  },
+  emotion: {
+    leaf: 'Crying, exploding, or melting down is visible on the surface.',
+    branch: 'Emotional regulation is a core adolescent skill; overflowing emotion means the container is too small.',
+    trunk: 'When the child collapses, can the parent stay steady enough to hold the moment?',
+    root: 'Does the family allow vulnerability? How do adults handle their own sadness or anger?',
+    action: 'When emotion rises, offer water, sit nearby, and let the feeling pass before solving the problem.'
+  },
+  confidence: {
+    leaf: 'The child says "I cannot" and avoids trying.',
+    branch: 'Confidence grows from safety and a growth mindset, not comparison.',
+    trunk: 'A child needs "I see your effort" more than "Why did you fail?"',
+    root: 'Parents\' self-criticism and couple criticism can quietly shape the child\'s inner voice.',
+    action: 'Name one small thing the child did well today, and say it specifically.'
+  },
+  love: {
+    leaf: 'Young romance can look frightening to parents.',
+    branch: 'The child is learning closeness, emotion, boundaries, and values.',
+    trunk: 'When understood, children are more willing to talk about their inner life.',
+    root: 'The couple relationship is the first model of love a child sees.',
+    action: 'Say gently: "If you ever like someone, you can talk with me. I will not judge you."'
+  },
+  looks: {
+    leaf: 'Body and appearance anxiety becomes highly visible in adolescence.',
+    branch: 'Identity and self-worth are still forming while the body is changing fast.',
+    trunk: 'Notice whether family comments focus too much on weight, looks, or comparison.',
+    root: 'A family\'s definition of beauty shapes how a child accepts the self.',
+    action: 'Say once today: "You look especially lovely when you smile."'
+  }
+};
+
+function cnEn(cn, en) {
+  return cn + (en ? '<span class="en">' + en + '</span>' : '');
+}
+
+// 对话魔法数据
+const magicData = [
+  [
+    { old: '你怎么又玩手机？', new: '我看到你最近很想玩手机，是不是有些压力让你想躲一躲？' },
+    { old: '你能不能让我省点心？', new: '我有点担心你，也有点着急。我们能不能一起想个办法？' },
+    { old: '你看看别人家孩子！', new: '我知道你也不想一直这样，我们先找到一个你能做到的小目标，好吗？' }
+  ],
+  [
+    { old: '你再这样我就不管你了！', new: '我现在确实有点生气，但我不会不管你。等我们都冷静一下再聊。' },
+    { old: '你考这么差，还有脸玩？', new: '这次成绩不太理想，你觉得是哪里遇到了困难？我能帮你做些什么？' },
+    { old: '我都是为了你好！', new: '我有我的想法和担心，但我更想听听你是怎么想的。' }
+  ],
+  [
+    { old: '哭什么哭，多大点事！', new: '看起来这件事让你很难过，我陪你在旁边待一会儿好吗？' },
+    { old: '你怎么这么笨！', new: '这件事确实有点难，我们来看看有没有别的方法可以试。' },
+    { old: '别磨蹭了，快点！', new: '是不是还缺什么准备？我可以帮你看看吗？' }
+  ],
+  [
+    { old: '你什么时候能让我省心？', new: '我有时候确实会焦虑，但那是我的课题，不是你的。我们一起慢慢来。' },
+    { old: '你再这样我就告诉老师！', new: '这件事让我很担心，你觉得我们可以怎么一起解决？' },
+    { old: '你必须听我的！', new: '我想跟你分享一个我的看法，但最终怎么决定，尊重你。' }
+  ]
+];
+let magicIndex = 0;
+
+const phraseEnglish = {
+  '你怎么又玩手机？': 'Why are you on your phone again?',
+  '我看到你最近很想玩手机，是不是有些压力让你想躲一躲？': 'I notice you have wanted your phone a lot lately. Is there pressure you want to hide from for a while?',
+  '你能不能让我省点心？': 'Can you stop making me worry?',
+  '我有点担心你，也有点着急。我们能不能一起想个办法？': 'I am worried and a little anxious. Can we think of a way together?',
+  '你看看别人家孩子！': 'Look at other people\'s children!',
+  '我知道你也不想一直这样，我们先找到一个你能做到的小目标，好吗？': 'I know you do not want to stay stuck. Let us find one small goal you can manage.',
+  '你再这样我就不管你了！': 'If you keep doing this, I will stop caring!',
+  '我现在确实有点生气，但我不会不管你。等我们都冷静一下再聊。': 'I am angry right now, but I will not abandon you. Let us talk after we both calm down.',
+  '你考这么差，还有脸玩？': 'With grades like this, how can you still play?',
+  '这次成绩不太理想，你觉得是哪里遇到了困难？我能帮你做些什么？': 'This result was not ideal. Where did you run into difficulty? What can I help with?',
+  '我都是为了你好！': 'I am doing this for your own good!',
+  '我有我的想法和担心，但我更想听听你是怎么想的。': 'I have my worries, but I want to hear what you think even more.',
+  '哭什么哭，多大点事！': 'Why are you crying? It is not a big deal!',
+  '看起来这件事让你很难过，我陪你在旁边待一会儿好吗？': 'This seems to hurt a lot. May I sit with you for a while?',
+  '你怎么这么笨！': 'Why are you so stupid?',
+  '这件事确实有点难，我们来看看有没有别的方法可以试。': 'This is genuinely hard. Let us see whether there is another way to try.',
+  '别磨蹭了，快点！': 'Stop dragging your feet. Hurry up!',
+  '是不是还缺什么准备？我可以帮你看看吗？': 'Is something missing before you can start? Can I help you check?',
+  '你什么时候能让我省心？': 'When will you finally stop making me worry?',
+  '我有时候确实会焦虑，但那是我的课题，不是你的。我们一起慢慢来。': 'I do get anxious sometimes, but that is my work, not yours. Let us take it slowly together.',
+  '你再这样我就告诉老师！': 'If you keep this up, I will tell your teacher!',
+  '这件事让我很担心，你觉得我们可以怎么一起解决？': 'This worries me. How do you think we can solve it together?',
+  '你必须听我的！': 'You have to listen to me!',
+  '我想跟你分享一个我的看法，但最终怎么决定，尊重你。': 'I want to share my view, and I will respect your final decision.'
+};
+
+// 章节数据
+const chapterData = {
+  '自我成长': { keywords: '觉察 · 破局 · 以身作则', mistake: '以为管好孩子就够了，忽视了自己的情绪和成长需求。', need: '一个正在学习、犯错、修正的真人，而不是一个完美的"父母角色"。', action: '今天写下三件你欣赏自己的事情，哪怕很小。' },
+  '夫妻关系': { keywords: '基石 · 模范 · 情绪场', mistake: '为了孩子忍着不离婚，以为"完整的家"就够了。孩子感受到的是冰，不是完整。', need: '父母之间真实的温暖互动，是孩子安全感的第一块基石。', action: '今天给伴侣发一条感谢的话，哪怕只是"谢谢你今天做晚饭"。' },
+  '代际传承': { keywords: '剧本 · 循环 · 打破', mistake: '完全重复原生家庭的教养方式，不反思哪些该保留、哪些该放下。', need: '父母能觉察自己的成长剧本，有意识地选择传递什么给孩子。', action: '回想一个你从小被说的话，问自己：这句话我要继续对我的孩子说吗？' },
+  '家庭文化': { keywords: '氛围 · 价值观 · 仪式感', mistake: '以为给孩子报满班就是好的家庭文化，忽略了家庭的情感温度。', need: '家里有"说不"的安全感、有共进晚餐的仪式、有允许犯错的宽容。', action: '创造一个小仪式：每天睡前互相说一件今天感恩的小事。' },
+  '确立边界': { keywords: '尊重 · 空间 · 分离', mistake: '把孩子当私有财产，不敲门进房间、偷看日记、随时查岗。', need: '清晰的边界感，让孩子知道自己的空间被尊重，也学会尊重别人。', action: '今天进孩子房间前先敲门，然后等三秒。' },
+  '制定规则': { keywords: '合作 · 契约 · 弹性', mistake: '规则是单方面宣布的，孩子没有参与感，当然不想遵守。', need: '和孩子一起制定规则，让他理解"为什么"而不是只被告知"必须"。', action: '找一个家里有争议的规则，和孩子坐下来重新商量。' },
+  '有效沟通': { keywords: '倾听 · 共情 · 非暴力', mistake: '嘴上说"好好说"，其实是在说"按我说的做"。', need: '真正的倾听，是放下评判，先理解感受，再讨论问题。', action: '今天和孩子对话时，试着在回应前先说一句："我理解你的感受。"' },
+  '冲突处理': { keywords: '降温 · 修复 · 和解', mistake: '冲突后冷战，假装没事发生，或者等孩子先道歉。', need: '父母能主动修复关系，让孩子学到冲突后可以重建信任。', action: '如果最近有过冲突，今天主动跟孩子说："上次那件事，我也有做得不好的地方。"' },
+  '高质量陪伴': { keywords: '在场 · 互动 · 专注', mistake: '人在心不在——坐在旁边刷手机，叫"陪了"。', need: '放下手机，全神贯注地和孩子在一起，哪怕只有15分钟。', action: '今天放下手机，跟孩子一起做一件他喜欢的事，全程不看屏幕。' },
+  '信任构建': { keywords: '放手 · 信任 · 透明', mistake: '不信任孩子的判断力，什么都要替他决定、替他检查。', need: '在安全范围内让孩子自己做决定，承担结果，积累"我可以"的经验。', action: '今天找一个孩子能自己做决定的小事，让他自己选择，不干涉。' },
+  '家有少女': { keywords: '敏感 · 身体变化 · 自我认同', mistake: '把女儿的敏感当"矫情"，忽略她正在经历的剧烈身心变化。', need: '一个理解她正在经历什么的妈妈或爸爸，一个安全谈论身体的家庭氛围。', action: '今天找一个合适的时机，温和地问问女儿最近有没有什么特别想聊的事。' },
+  '家有少年': { keywords: '力量 · 身份探索 · 角色转变', mistake: '用管小女孩的方式管少年，用管小男孩的方式管青年。', need: '从"管理者"转变为"顾问"，尊重他正在建立的男子气概和独立性。', action: '今天把"你应该"换成"你怎么看这件事"，听听少年的声音。' },
+  '二孩家庭': { keywords: '公平 · 关注 · 嫉妒', mistake: '以为"一碗水端平"就够了，其实每个孩子需要的是"被独特地看见"。', need: '每个孩子都感觉到自己是特别的、被关注的，而不是被比较的。', action: '今天给每个孩子单独5分钟关注时间，只跟他/她一个人在一起。' },
+  '离异家庭': { keywords: '稳定 · 爱· 不站队', mistake: '让孩子当传话筒、站队、当大人。', need: '父母各自处理好自己的情绪，让孩子知道：爸爸爱你，妈妈也爱你，这不是你的错。', action: '今天跟孩子说一次："不管发生什么，我对你的爱不会变。"' },
+  '安全感': { keywords: '依恋 · 可预测 · 稳定', mistake: '用"你再这样我就不要你了"来威胁孩子服从。', need: '一个孩子可以确定"不管怎样，我是被爱的"的环境。', action: '今天对孩子说："不管你考多少分、做错什么事，你都是我最爱的孩子。"' },
+  '自信心': { keywords: '自我价值 · 尝试 · 鼓励', mistake: '只夸结果不夸过程，让孩子觉得"只有表现好才值得被爱"。', need: '在每一次努力中被看见，在每一次失败中被接纳。', action: '今天关注孩子的一个努力过程（而不是结果），具体地表扬他。' },
+  '情绪管理': { keywords: '识别 · 表达 · 调节', mistake: '孩子一哭就说"别哭了"，把情绪当问题处理。', need: '允许情绪存在，教会孩子命名情绪、表达情绪、调节情绪。', action: '今天帮孩子给一种情绪命名："你现在是生气，还是委屈？还是两种都有？"' },
+  '成长型思维': { keywords: '可塑 · 努力 · 从错误学习', mistake: '孩子考试失败就说"你就是不擅长这个"。', need: '相信能力可以通过努力增长，把失败当作学习机会。', action: '下次孩子遇到困难时，说"你只是还没学会，不是学不会"而不是"你不会"。' },
+  '抗挫力': { keywords: '韧性 · 恢复 · 面对失败', mistake: '替孩子扫清一切障碍，不让他经历任何挫折。', need: '适度的挫折经验 + 父母的温暖支持 = 真正的抗挫力。', action: '找一个适度的挑战让孩子自己面对，承诺"你尽力就好，我在你身后"。' },
+  '内驱力': { keywords: '自主 · 目标 · 意义感', mistake: '用奖励和惩罚驱动孩子做事，外驱力代替了内驱力。', need: '找到孩子真正感兴趣的事，帮他在其中发现意义和成就感。', action: '观察孩子最近主动做什么事很投入，认真地问问他为什么喜欢做这件事。' },
+  '社交力': { keywords: '连接 · 边界 · 同理心', mistake: '替孩子交朋友或评价他的朋友，让他不敢自己社交。', need: '在安全的范围内练习社交，从家庭里学会尊重、倾听、合作。', action: '今天问孩子："最近学校有没有什么有趣的事或者朋友之间的故事？"' },
+  '爱情观': { keywords: '尊重 · 界限 · 责任', mistake: '把早恋当洪水猛兽，粗暴阻拦反而引发叛逆。', need: '一个开放的对话空间，让孩子愿意和你讨论他/她的感受。', action: '选一个轻松的时机说："我尊重你长大的权利，任何感情问题都可以找我聊。"' },
+  '金钱观': { keywords: '价值 · 规划 · 消费', mistake: '要么完全满足，要么完全限制，不让孩子学习管理金钱。', need: '有合理的零花钱、有自己做消费决策的机会、有讨论金钱价值观的空间。', action: '给孩子一笔小预算，让他自己规划一个月的开销，不干预。' },
+  '思辨力': { keywords: '质疑 · 分析 · 独立判断', mistake: '"听话就好"的家庭文化，扼杀了孩子质疑和思考的能力。', need: '允许孩子说"我觉得不是这样"，鼓励他用自己的话解释想法。', action: '今天讨论一个新闻或话题时，认真问孩子的看法，并说"你有道理"。' },
+  '规划力': { keywords: '目标 · 时间 · 优先级', mistake: '替孩子规划一切，他永远学不会自己规划。', need: '从小学会设定小目标、拆解步骤、管理时间。', action: '让孩子自己规划一个周末的半天安排，不干涉、不催促。' },
+  '课外班': { keywords: '兴趣 · 负荷 · 主动', mistake: '把孩子周末排满，以为"学得多"就是"学得好"。', need: '留白时间和孩子真正感兴趣的活动，比填满时间更有价值。', action: '这周给孩子留出一个完全空白的半天，让他自己决定做什么。' },
+  '学校学习': { keywords: '方法 · 压力 · 内在动力', mistake: '只关心分数，不关心学习过程中的感受和方法。', need: '一个理解学习压力、愿意提供方法支持而非施加压力的家庭环境。', action: '今天不问成绩，只问："最近学习中有没有觉得特别有趣的部分？"' },
+  '校园霸凌': { keywords: '识别 · 保护 · 勇气', mistake: '以为"小孩子闹着玩"，忽视孩子被欺负的信号。', need: '一个孩子敢于说出来、父母能够坚定站出来保护他的安全感。', action: '今天认真问孩子："在学校有没有遇到过让你不舒服、害怕的事情？"' },
+  '早恋': { keywords: '尊重 · 引导 · 自然', mistake: '发现苗头就围追堵截，把正常的成长阶段变成危机。', need: '把"早恋"当作学习亲密关系的机会，而非必须消灭的问题。', action: '选择一个适合的时机，温和地和孩子聊聊对"喜欢一个人"的看法。' },
+  '外貌焦虑': { keywords: '接纳 · 多元 · 自我价值', mistake: '说"你现在还小别在意这些"，但家里每天都在讨论减肥和长相。', need: '一个不以貌取人的家庭文化，让孩子知道"你本身就很珍贵"。', action: '减少在家里讨论外貌和体重的次数，多关注孩子的内在品质。' },
+  '沉迷网络': { keywords: '逃避 · 替代 · 现实连接', mistake: '直接断网、没收手机，不问原因只堵出口。', need: '理解网络背后的情感需求：社交、成就感、归属感、逃避压力。', action: '今天用不带评判的语气问："你最近在网上看到什么特别有趣的东西吗？跟我说说。"' },
+  '撒谎': { keywords: '恐惧 · 信任 · 安全表达', mistake: '抓到撒谎就惩罚，却不问"他为什么不敢说真话"。', need: '一个说真话不会被严厉惩罚的环境——孩子撒谎是因为真话太"贵"了。', action: '当孩子说出一个不好的事实时，先说"谢谢你告诉我实话"，再处理问题。' },
+  '拖延': { keywords: '恐惧 · 压力 · 执行力', mistake: '用催促和惩罚对抗拖延，结果越催越拖。', need: '理解拖延背后的情绪（害怕失败、任务太难、缺乏意义感），对症下药。', action: '帮孩子把一个大任务拆成3个十分钟的小步骤，每完成一步就击个掌。' },
+  '心理健康': { keywords: '觉察 · 接纳 · 专业帮助', mistake: '把抑郁、焦虑说成"矫情""想太多"，错过最佳干预时机。', need: '正视心理健康的重要性，像对待身体疾病一样认真对待心理问题。', action: '今天学习一种简单的情绪觉察方法，比如"每天给今天的情绪打分（1-10）"。' }
+};
+
+const chapterTitleEnglish = {
+  '自我成长': 'Self-growth',
+  '夫妻关系': 'Couple Relationship',
+  '代际传承': 'Intergenerational Patterns',
+  '家庭文化': 'Family Culture',
+  '确立边界': 'Boundaries',
+  '制定规则': 'Making Rules',
+  '有效沟通': 'Effective Communication',
+  '冲突处理': 'Conflict Repair',
+  '高质量陪伴': 'Quality Presence',
+  '信任构建': 'Building Trust',
+  '家有少女': 'Raising a Daughter',
+  '家有少年': 'Raising a Son',
+  '二孩家庭': 'Two-child Families',
+  '离异家庭': 'Divorced Families',
+  '安全感': 'Security',
+  '自信心': 'Confidence',
+  '情绪管理': 'Emotion Regulation',
+  '成长型思维': 'Growth Mindset',
+  '抗挫力': 'Resilience',
+  '内驱力': 'Inner Motivation',
+  '社交力': 'Social Skills',
+  '爱情观': 'Values Around Love',
+  '金钱观': 'Money Values',
+  '思辨力': 'Critical Thinking',
+  '规划力': 'Planning Ability',
+  '课外班': 'Extra Classes',
+  '学校学习': 'School Learning',
+  '校园霸凌': 'School Bullying',
+  '早恋': 'Young Romance',
+  '外貌焦虑': 'Body Anxiety',
+  '沉迷网络': 'Internet Overuse',
+  '撒谎': 'Lying',
+  '拖延': 'Procrastination',
+  '心理健康': 'Mental Health'
+};
+
+// 任务卡数据
+const taskCards = [
+  '今天少说一句评价，多问一个问题。',
+  '今天放下手机，认真看孩子10分钟。',
+  '今天把"你应该"换成"你愿意说说吗？"',
+  '今天回想：我是不是正在重复原生家庭的旧剧本？',
+  '今天找一个孩子做对的小事，认真地表扬他。',
+  '今天控制一次怒火，用深呼吸代替吼叫。',
+  '今天跟孩子说一句："不管怎样，我都爱你。"',
+  '今天认真听孩子说完一段话，不打断、不评价。',
+  '今天回忆一件你跟孩子一起快乐的瞬间，写下来。',
+  '今天问问自己：我最近对孩子的态度，是我理想中父母的样子吗？',
+  '今天给孩子一个拥抱，不说话，抱够五秒。',
+  '今天睡前跟孩子聊三分钟，只聊他感兴趣的事。',
+  '今天观察孩子的情绪，默默在心里给他"配音"：他现在可能是什么感受？',
+  '今天允许孩子做一个你平时不太同意的小决定，试试完全放手。',
+  '今天跟孩子分享一件你自己今天犯的错，让他知道大人也会犯错。'
+];
+let lastTaskIndex = -1;
+
+const taskEnglish = {
+  '今天少说一句评价，多问一个问题。': 'Today, make one fewer judgment and ask one more question.',
+  '今天放下手机，认真看孩子10分钟。': 'Today, put down your phone and truly see your child for ten minutes.',
+  '今天把"你应该"换成"你愿意说说吗？"': 'Today, replace "You should" with "Would you like to tell me about it?"',
+  '今天回想：我是不是正在重复原生家庭的旧剧本？': 'Reflect today: am I repeating an old script from my family of origin?',
+  '今天找一个孩子做对的小事，认真地表扬他。': 'Today, find one small thing your child did right and praise it specifically.',
+  '今天控制一次怒火，用深呼吸代替吼叫。': 'Today, catch one burst of anger and replace yelling with a deep breath.',
+  '今天跟孩子说一句："不管怎样，我都爱你。"': 'Today, tell your child: "No matter what, I love you."',
+  '今天认真听孩子说完一段话，不打断、不评价。': 'Today, listen to one full thought without interrupting or judging.',
+  '今天回忆一件你跟孩子一起快乐的瞬间，写下来。': 'Today, write down one happy moment you shared with your child.',
+  '今天问问自己：我最近对孩子的态度，是我理想中父母的样子吗？': 'Today, ask yourself: is my recent attitude toward my child the parent I want to be?',
+  '今天给孩子一个拥抱，不说话，抱够五秒。': 'Today, give your child a silent five-second hug.',
+  '今天睡前跟孩子聊三分钟，只聊他感兴趣的事。': 'Tonight, talk for three minutes about something your child cares about.',
+  '今天观察孩子的情绪，默默在心里给他"配音"：他现在可能是什么感受？': 'Today, observe your child\'s emotion and silently name what they may be feeling.',
+  '今天允许孩子做一个你平时不太同意的小决定，试试完全放手。': 'Today, let your child make one small choice you usually resist, and practice letting go.',
+  '今天跟孩子分享一件你自己今天犯的错，让他知道大人也会犯错。': 'Today, share one mistake you made so your child knows adults make mistakes too.'
+};
+
+// ========== Hero 树 SVG ==========
+(function createHeroTree() {
+  var container = document.getElementById('heroTree');
+  container.innerHTML = '<svg viewBox="0 0 280 320" xmlns="http://www.w3.org/2000/svg">'
+    + '<defs><filter id="softShadow"><feGaussianBlur in="SourceAlpha" stdDeviation="3"/><feOffset dy="2"/><feComponentTransfer><feFuncA type="linear" slope="0.15"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'
+    // 书本
+    + '<g filter="url(#softShadow)">'
+    + '<path d="M60 240 L60 180 Q60 160 80 155 L140 140 L200 155 Q220 160 220 180 L220 240 Z" fill="#FDECD0" stroke="#D4A96A" stroke-width="1.5"/>'
+    + '<path d="M60 240 L140 225 L140 140 L60 155 Z" fill="#FFF8ED" stroke="#D4A96A" stroke-width="0.5" opacity="0.6"/>'
+    + '<line x1="75" y1="200" x2="130" y2="190" stroke="#D4A96A" stroke-width="1" opacity="0.3"/>'
+    + '<line x1="75" y1="210" x2="125" y2="202" stroke="#D4A96A" stroke-width="1" opacity="0.3"/>'
+    + '<line x1="150" y1="192" x2="205" y2="202" stroke="#D4A96A" stroke-width="1" opacity="0.3"/>'
+    + '<line x1="150" y1="202" x2="200" y2="212" stroke="#D4A96A" stroke-width="1" opacity="0.3"/>'
+    + '</g>'
+    // 树干
+    + '<rect x="130" y="100" width="20" height="60" rx="6" fill="#C4956A" stroke="#A67C52" stroke-width="1"/>'
+    // 树冠
+    + '<g style="animation:treeSway 4s ease-in-out infinite;transform-origin:140px 140px">'
+    + '<ellipse cx="140" cy="80" rx="75" ry="55" fill="#E8F4D4" stroke="#A9C97A" stroke-width="2" opacity="0.9"/>'
+    + '<ellipse cx="95" cy="95" rx="35" ry="28" fill="#E8F4D4" stroke="none"/>'
+    + '<ellipse cx="185" cy="90" rx="35" ry="28" fill="#E8F4D4" stroke="none"/>'
+    // 小树叶
+    + '<text x="80" y="60" font-size="14" opacity="0.6">🍃</text>'
+    + '<text x="175" y="55" font-size="12" opacity="0.5">🍃</text>'
+    + '<text x="140" y="45" font-size="15" opacity="0.4">🌿</text>'
+    + '<text x="110" y="50" font-size="10" opacity="0.5">🌱</text>'
+    + '<text x="170" y="72" font-size="11" opacity="0.5">🌿</text>'
+    // 小果实
+    + '<circle cx="105" cy="78" r="4" fill="#F6A64F" opacity="0.7"/>'
+    + '<circle cx="170" cy="72" r="3.5" fill="#F6A64F" opacity="0.6"/>'
+    + '<circle cx="140" cy="65" r="3" fill="#9E3F2F" opacity="0.5"/>'
+    + '</g>'
+    + '</svg>';
+})();
+
+// ========== 滚动淡入 ==========
+var fadeObserver = new IntersectionObserver(function(entries) {
+  entries.forEach(function(entry) {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+document.querySelectorAll('.fade-in').forEach(function(el) { fadeObserver.observe(el); });
+
+// ========== 导航栏滚动 ==========
+var sections = document.querySelectorAll('section[id^="sec"]');
+var navDots = document.querySelectorAll('.nav-dot');
+var topNav = document.getElementById('topNav');
+var lastScrollY = 0;
+
+window.addEventListener('scroll', function() {
+  var scrollY = window.scrollY;
+  // 导航栏隐藏/显示
+  if (scrollY > lastScrollY && scrollY > 200) {
+    topNav.classList.add('hidden');
+  } else {
+    topNav.classList.remove('hidden');
+  }
+  lastScrollY = scrollY;
+  // 导航点更新
+  sections.forEach(function(sec, i) {
+    var rect = sec.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.5 && rect.bottom > 0) {
+      navDots.forEach(function(d) { d.classList.remove('active'); });
+      if (navDots[i]) navDots[i].classList.add('active');
+    }
+  });
+});
+
+// 导航点点击
+navDots.forEach(function(dot) {
+  dot.addEventListener('click', function() {
+    var idx = parseInt(this.getAttribute('data-section'));
+    var target = document.getElementById('sec' + idx);
+    if (target) target.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+
+// ========== 成长树交互 ==========
+function showTreeExplain(part) {
+  var explains = document.querySelectorAll('.tree-explain');
+  explains.forEach(function(e) { e.classList.remove('active'); });
+  var target = document.getElementById('explain' + part.charAt(0).toUpperCase() + part.slice(1));
+  if (target) {
+    target.classList.add('active');
+    target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+}
+
+// ========== 互动诊断 ==========
+document.querySelectorAll('.diagnose-btn').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    var key = this.getAttribute('data-key');
+    var data = diagnoseData[key];
+    if (!data) return;
+    // 按钮状态
+    document.querySelectorAll('.diagnose-btn').forEach(function(b) { b.classList.remove('active'); });
+    this.classList.add('active');
+    // 生成结果
+    var result = document.getElementById('diagnoseResult');
+    var en = diagnoseEnglish[key] || {};
+    result.innerHTML = '<div class="diagnose-path">'
+      + '<div class="diagnose-step leaf-step"><span class="step-tag">🍃 叶 · Leaf</span>' + cnEn(data.leaf, en.leaf) + '</div>'
+      + '<div class="diagnose-step branch-step"><span class="step-tag">🌿 枝 · Branch</span>' + cnEn(data.branch, en.branch) + '</div>'
+      + '<div class="diagnose-step trunk-step"><span class="step-tag">🪵 干 · Trunk</span>' + cnEn(data.trunk, en.trunk) + '</div>'
+      + '<div class="diagnose-step root-step"><span class="step-tag">🌱 根 · Root</span>' + cnEn(data.root, en.root) + '</div>'
+      + '</div>'
+      + '<div class="diagnose-action"><div class="action-label">温柔行动 · Gentle action</div><p>' + cnEn(data.action, en.action) + '</p></div>';
+    result.classList.add('active');
+    result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+});
+
+// ========== 对话魔法盒 ==========
+function renderMagic(idx) {
+  var box = document.getElementById('magicBox');
+  var pairs = magicData[idx % magicData.length];
+  var html = '';
+  pairs.forEach(function(pair) {
+    html += '<div class="magic-pair">'
+      + '<div class="magic-old">' + cnEn(pair.old, phraseEnglish[pair.old]) + '</div>'
+      + '<div class="magic-arrow">→</div>'
+      + '<div class="magic-new">' + cnEn(pair.new, phraseEnglish[pair.new]) + '</div>'
+      + '</div>';
+  });
+  box.style.opacity = '0';
+  box.style.transform = 'translateY(10px)';
+  setTimeout(function() {
+    box.innerHTML = html;
+    box.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+    box.style.opacity = '1';
+    box.style.transform = 'translateY(0)';
+  }, 300);
+}
+renderMagic(0);
+
+function showNextMagic() {
+  magicIndex++;
+  renderMagic(magicIndex);
+}
+
+// ========== 章节弹窗 ==========
+function showChapter(group, name) {
+  var data = chapterData[name];
+  if (!data) return;
+  document.getElementById('modalTitle').innerHTML = cnEn(name, chapterTitleEnglish[name]);
+  document.getElementById('modalKeywords').textContent = data.keywords;
+  document.getElementById('modalMistake').textContent = data.mistake;
+  document.getElementById('modalNeed').textContent = data.need;
+  document.getElementById('modalAction').textContent = data.action;
+  document.getElementById('chapterModal').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+function closeChapterModal() {
+  document.getElementById('chapterModal').classList.remove('active');
+  document.body.style.overflow = '';
+}
+document.getElementById('chapterModal').addEventListener('click', function(e) {
+  if (e.target === this) closeChapterModal();
+});
+
+// ========== 任务卡 ==========
+function drawTask() {
+  var card = document.getElementById('taskCard');
+  card.classList.add('switching');
+  setTimeout(function() {
+    var idx;
+    do { idx = Math.floor(Math.random() * taskCards.length); } while (idx === lastTaskIndex && taskCards.length > 1);
+    lastTaskIndex = idx;
+    document.getElementById('taskText').innerHTML = cnEn(taskCards[idx], taskEnglish[taskCards[idx]]);
+    card.classList.remove('switching');
+  }, 500);
+}
+drawTask();
+
+// ========== 保存练习 ==========
+function savePractice() {
+  var text = document.getElementById('taskText').textContent;
+  if (!text) return;
+  try {
+    localStorage.setItem('familyTreeTask', text);
+    localStorage.setItem('familyTreeTaskDate', new Date().toLocaleDateString('zh-CN'));
+    showToast('已保存到本地 / Saved locally ✅');
+  } catch(e) {
+    showToast('保存成功 / Saved 💛');
+  }
+}
+
+// Toast 提示
+function showToast(msg) {
+  var toast = document.createElement('div');
+  toast.textContent = msg;
+  toast.style.cssText = 'position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#4A3328;color:#FFF8ED;padding:12px 24px;border-radius:30px;font-size:0.9rem;z-index:2000;animation:fadeUp 0.3s ease;box-shadow:0 4px 15px rgba(74,51,40,0.3);';
+  document.body.appendChild(toast);
+  setTimeout(function() { toast.style.opacity = '0'; toast.style.transition = 'opacity 0.3s'; }, 2000);
+  setTimeout(function() { toast.remove(); }, 2500);
+}
+
+// ========== 飘落树叶效果 ==========
+(function createFallingLeaves() {
+  var container = document.getElementById('fallingLeaves');
+  var emojis = ['🍃', '🌿', '🍂', '☘️'];
+  function createLeaf() {
+    var leaf = document.createElement('span');
+    leaf.className = 'falling-leaf';
+    leaf.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    leaf.style.left = Math.random() * 100 + '%';
+    leaf.style.animationDuration = (5 + Math.random() * 8) + 's';
+    leaf.style.animationDelay = Math.random() * 3 + 's';
+    container.appendChild(leaf);
+    setTimeout(function() { leaf.remove(); }, 15000);
+  }
+  setInterval(createLeaf, 2000);
+})();
+
+// ========== 页面加载完成 ==========
+window.addEventListener('load', function() {
+  // 触发首屏淡入
+  setTimeout(function() {
+    document.querySelectorAll('.hero .fade-in').forEach(function(el) { el.classList.add('visible'); });
+  }, 300);
+});
+</script>
+
+</body></html>
